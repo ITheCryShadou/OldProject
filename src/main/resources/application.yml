@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: exam-backend-template
+  datasource:
+    url: jdbc:h2:mem:exam_template
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+app:
+  admin:
+    username: ${ADMIN_USERNAME:}
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+
+# PostgreSQL example for the exam:
+# spring:
+#   datasource:
+#     url: jdbc:postgresql://localhost:5432/exam_template
+#     username: postgres
+#     password: your_password
+#     driver-class-name: org.postgresql.Driver
+#   jpa:
+#     hibernate:
+#       ddl-auto: update
